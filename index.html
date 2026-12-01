@@ -257,6 +257,35 @@ details p{margin:.7rem 0 0;color:var(--muted);max-width:62ch}
 .contact h2{font-size:clamp(1.7rem,4vw,2.4rem);max-width:22ch}
 .contact p{max-width:56ch;color:var(--muted);margin:1rem 0 1.6rem}
 footer{padding:1.5rem 0;font-size:.9rem;color:var(--muted);border-top:1px solid var(--line)}
+
+.projects-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:760px){.projects-grid{grid-template-columns:1fr 1fr}}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.25rem;display:flex;flex-direction:column}
+.project-card.featured{grid-column:1/-1}
+.project-card h3{font-size:1.25rem;margin:.2rem 0 .65rem}
+.project-card .project-type{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.project-card p{color:var(--muted);font-size:.96rem}
+.project-card ul{margin:.15rem 0 1rem;padding-left:1.15rem}
+.project-card li{margin:.4rem 0;color:var(--muted);font-size:.94rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.project-tags span{padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.82rem}
+.project-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.project-metrics div{padding:.75rem;background:var(--bg);border-radius:7px}
+.project-metrics strong{display:block;font:700 1.2rem var(--serif);color:var(--ink)}
+.project-metrics span{font-size:.8rem;color:var(--muted)}
+@media(min-width:560px){.project-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+.project-gallery{display:grid;grid-template-columns:1fr;gap:.8rem;margin:1rem 0}
+.project-shot{margin:0;min-width:0}
+.project-shot a{display:block}
+.project-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:7px}
+.project-shot figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+.project-links{display:flex;flex-wrap:wrap;gap:.65rem;margin:.6rem 0 1rem}
+.project-links a{display:inline-block;padding:.55rem .85rem;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600;font-size:.9rem}
+.project-links a.primary{background:var(--btn-bg);color:var(--btn-ink)}
+@media(min-width:700px){.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.project-shot:first-child{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -267,6 +296,7 @@ footer{padding:1.5rem 0;font-size:.9rem;color:var(--muted);border-top:1px solid 
     <a class="brand" href="#top" aria-label="Omar Yasser, home">Omar Yasser</a>
     <nav aria-label="Main">
       <ul>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#toolkit">Toolkit</a></li>
@@ -342,6 +372,90 @@ footer{padding:1.5rem 0;font-size:.9rem;color:var(--muted);border-top:1px solid 
       </div>
     </figure>
   </div>
+
+
+  <section class="block" id="projects" aria-labelledby="projects-h">
+    <div class="wrap grid">
+      <div>
+        <h2 id="projects-h">Selected projects</h2>
+        <p class="intro">Practical work across data engineering, database development, and business intelligence.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card featured">
+          <span class="project-type">Business intelligence · Featured project</span>
+          <h3>E-Commerce BI &amp; Reporting Automation</h3>
+          <p>Turned more than one million Online Retail II transactions into a cleaned, analytics-ready data mart and an interactive Power BI reporting experience.</p>
+          <div class="project-links">
+            <a class="primary" href="https://github.com/Omar-YasserMohamed/ecommerce-bi-reporting-automation" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
+          </div>
+          <div class="project-gallery" aria-label="E-Commerce Power BI dashboard screenshots">
+            <figure class="project-shot">
+              <a href="assets/executive_overview.webp" target="_blank" rel="noopener">
+                <img src="assets/executive_overview.webp" alt="Retail Pulse executive overview Power BI dashboard showing gross sales, net revenue, orders, average order value, and guest versus registered revenue" loading="lazy">
+              </a>
+              <figcaption>Executive Overview — revenue, orders, and customer mix</figcaption>
+            </figure>
+            <figure class="project-shot">
+              <a href="assets/product_dynamics.webp" target="_blank" rel="noopener">
+                <img src="assets/product_dynamics.webp" alt="Product and Sales Power BI dashboard showing product revenue, units sold, orders, and cancellation value" loading="lazy">
+              </a>
+              <figcaption>Product &amp; Sales — product performance and sales volume</figcaption>
+            </figure>
+            <figure class="project-shot">
+              <a href="assets/customer_operations.webp" target="_blank" rel="noopener">
+                <img src="assets/customer_operations.webp" alt="Customer and Operations Power BI dashboard showing cancellation adjustments and guest revenue share" loading="lazy">
+              </a>
+              <figcaption>Customer &amp; Operations — adjustments and customer mix</figcaption>
+            </figure>
+          </div>
+          <div class="project-metrics">
+            <div><strong>1.06M+</strong><span>transactions processed</span></div>
+            <div><strong>£3.10M</strong><span>guest sales preserved</span></div>
+            <div><strong>9+</strong><span>DAX business measures</span></div>
+            <div><strong>3 pages</strong><span>interactive dashboard</span></div>
+          </div>
+          <ul>
+            <li>Built an automated Python ETL workflow to clean and prepare multi-year retail transactions.</li>
+            <li>Designed an imputation strategy that preserved £3.10M (15.15%) in guest sales that a naive cleaning approach would have discarded.</li>
+            <li>Created a Star Schema data mart with one Fact_Sales table and four dimension tables.</li>
+            <li>Developed 9+ standardized DAX measures and separated 19K+ cancellations (£1.46M) from realized net revenue (£19.01M).</li>
+            <li>Built a three-page Power BI dashboard covering sales trends, Q4 seasonality, volume-versus-value patterns, and return activity.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span><span>Pandas</span><span>Power BI</span><span>DAX</span><span>Star Schema</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-type">Database engineering</span>
+          <h3>Relational Database &amp; SQL Query Optimization</h3>
+          <p>Designed normalized relational schemas and developed SQL queries for multi-table data retrieval and database operations.</p>
+          <ul>
+            <li>Wrote 30+ complex SQL queries using joins, subqueries, set operations, and window functions.</li>
+            <li>Modeled MySQL schemas with primary and foreign key constraints, stored procedures, and 3NF normalization across 5+ related tables.</li>
+            <li>Applied targeted filtering, grouping strategies, and indexing awareness, reducing join-query execution time by 20–30% in the project work.</li>
+          </ul>
+          <div class="project-tags">
+            <span>MySQL</span><span>SQL</span><span>Database Design</span><span>Normalization (3NF)</span><span>Query Tuning</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-type">Data engineering</span>
+          <h3>Data Pipeline Design &amp; Automated ETL</h3>
+          <p>Built reusable Python workflows to ingest, clean, standardize, validate, and prepare data from multiple datasets.</p>
+          <ul>
+            <li>Developed end-to-end pipelines for 5+ datasets, from raw data ingestion through cleaning and structured output generation.</li>
+            <li>Created automated validation scripts to inspect missing-data distributions and flag anomaly thresholds.</li>
+            <li>Used Git and GitHub for version control and reproducible project workflows.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span><span>Pandas</span><span>NumPy</span><span>Data Quality</span><span>Git</span><span>GitHub</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="block" id="services" aria-labelledby="services-h">
     <div class="wrap grid">
